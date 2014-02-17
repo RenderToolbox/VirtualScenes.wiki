@@ -5,6 +5,7 @@ I ran the pointTest and realisticPointTest scenes, each with 4096 samples per pi
 
 Here is the 4x4 montage for the test scene with the idealCamera.  The sections of the montage are
 
+| what | gives |
 | --- | --- |
 | 400nm | 600nm |
 | 500nm | 700nm |
