@@ -29,8 +29,8 @@ And here is the montage with the realisticCamera and chromatic aberration switch
 
 [[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/aberration-4096/images/realisticPointTest/realisticPointTest (PBRT_Optics).png]]
 
-The plots of spread look wider to me with chromatic aberration switched on.
+And the plots of spread with chromatic aberration switched on.
 
 [[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/aberration-4096/images/collapsed-4096.png]]
 
-Would the increased wideness make sense if, say, the camera were focused at 700nm?
+Perhaps the curves at 400nm look the same with or without chromatic aberration.  700nm seems to get more wider with chromatic aberration switched on.  Would this make sense if the camera were focused using 400nm?
