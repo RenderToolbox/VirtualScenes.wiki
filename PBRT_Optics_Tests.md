@@ -18,3 +18,19 @@ And here is the montage with the realisticCamera.
 Since these renderings are fairly noisy, I also collapsed each image slice down to one dimension and plotted the 4 "histograms" on top of each other.  400nm is in blue, 500nm in cyan, 600nm in yellow, and 700nm in red.  For the idealCamera, I think the spectral effect of diffraction is clear.  For the realistic camera, the effect is harder to tell.  Maybe the "shoulder" of the curves shows a difference between 400nm and 700nm.
 
 [[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/diffraction-4096/images/collapsed-4096.png]]
+
+#### Chromatic Aberration
+I ran all the same tests as above, but I switched on chromatic aberration for the cameras.  This generally seemed to exaggerate the spectral effect of diffraction.  I'm not sure it this is expected.  Maybe it depends on the details of how Andy set up the camera.
+
+Here is the 4x4 montage for the test scene with the idealCamera and chromatic aberration switched on.
+[[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/aberration-4096/images/pointTest/pointTest (PBRT_Optics).png]]
+
+And here is the montage with the realisticCamera and chromatic aberration switched on.
+
+[[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/aberration-4096/images/realisticPointTest/realisticPointTest (PBRT_Optics).png]]
+
+The plots of spread look wider to me with chromatic aberration switched on.
+
+[[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/aberration-4096/images/collapsed-4096.png]]
+
+Would the increased wideness make sense if, say, the camera were focused at 700nm?
