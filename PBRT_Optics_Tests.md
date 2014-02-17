@@ -11,5 +11,9 @@ Here is the 4x4 montage for the test scene with the idealCamera.  The sections o
 
 [[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/diffraction-4096/images/pointTest/pointTest (PBRT_Optics).png]]
 
+And here is the montage with the realisticCamera.
+[[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/diffraction-4096/images/realisticPointTest/realisticPointTest (PBRT_Optics).png]]
+
+Since the renderings are fairly noisy, I also collapsed each image slice down to one dimension and plotted the 4 "histograms" on top of each other.  400nm is in blue, 500nm in cyan, 600nm in yellow, and 700nm in red.  For the idealCamera, I think the spectral effect of diffraction is clear.
 
 [[https://davidbrainard.github.com/RenderToolboxDevelop/pointTest/diffraction-4096/images/collapsed-4096.png]]
