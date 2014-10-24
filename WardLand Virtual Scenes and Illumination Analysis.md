@@ -3,7 +3,7 @@ We randomly generate 3D Virtual Scenes, render them, and analyze the illuminatio
 Our Virtual Scene generation and analysis code is [here at RenderToolboxDevelop](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes).  This relies on [RenderToolbox3](https://github.com/DavidBrainard/RenderToolbox3) and [Psychtoolbox](http://psychtoolbox.org/).
 
 ### What is a Virtual Scene?
-What we mean by "Virtual Scene" is a 3D-modeled base scene (like a room) that 3D-modeled objects inserted into it (like a xylophone and a plant).  We get our base scenes and objects from a repository that we created of [base scenes](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/BaseScenes) and [objects](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/Objects).  These represent free 3D models that we downloaded and then cleaned up or "tamed" to make them easier for our code to work with.
+What we mean by "Virtual Scene" is a 3D-modeled base scene (like a room) that has 3D-modeled objects inserted into it (like a xylophone and a plant).  We get our base scenes and objects from a repository that we created of [base scenes](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/BaseScenes) and [objects](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/Objects).  These repositories contain free 3D models that we downloaded and then cleaned up or "tamed" to make them easier for our code to work with.
 
 An important feature of Virtual Scenes is that we can generate lots of them automatically.  Each scene will have a unique combination of object geometries, lighting spectra, and object reflectances.
 
@@ -16,7 +16,7 @@ Each time we generate a Virtual Scene, we do the following:
 
 We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/DavidBrainard/RenderToolbox3/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
 
-See functions [MakeIlluminationImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeIlluminationImages.m) and [BuildVirtualSceneRecipe](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Utilities/BuildVirtualSceneRecipe.m)
+See functions [MakeIlluminationImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeIlluminationImages.m) and [BuildVirtualSceneRecipe](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Utilities/BuildVirtualSceneRecipe.m).
 
 ### Rendering
 Once we have the Virtual Scene recipe, we can render the scene.  We actually make several rendering passes for each recipe, in order to enable certain analyses.
@@ -39,7 +39,7 @@ As a check on our intuition, we also render a "boring" variation on the main ren
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/boring.png]]
 
 #### Mask Rendering
-For later analyses, we want to know which 3D-modeled object is located behind each pixel in the output image.  We can determine this if we assign a unique, easy-to-identify reflectance to each object.  So for the "mask" rendering we clobber all of the materials in the scene and assign a unique single-band reflectance to each object.  We also clobber all of the lighting spectra and assign unit intensity at all wavelengths.  This enables us to produce pixel objects masks, below.
+For later analyses, we want to know which 3D-modeled object is located behind each pixel in the output image.  We can determine this if we assign a unique, easy-to-identify reflectance to each object.  So for the "mask" rendering we clobber all of the materials in the scene and assign a unique single-band reflectance to each object.  We also clobber all of the lighting spectra and assign unit intensity at all wavelengths.  This enables us to produce an object pixel mask, below.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/mask/mask-1-srgb.png]]
 
@@ -49,9 +49,9 @@ In this example, we have fewer than 31 objects in the scene.  Since we're render
 After all renderings are done, we move on to image analysis.
 
 #### Object Pixel Masks
-We analyze each pixel in the mask rendering to pick which 3D-modeled object is behind it.  Often this is obvious: we see reflected radiance in a single spectral band and we choose the object that had the corresponding single-band reflectance.  At the edges between objects this is less obvious because multiple objects may have reflected radiance into the same pixel.
+We examine each pixel in the mask rendering to determine which object is behind it.  Often this is obvious: we see reflected radiance in a single spectral band and we choose the object that had the corresponding single-band reflectance.  At the edges between objects this is less obvious because multiple objects may have sent radiance into the same pixel.
 
-We compute an object pixel mask that has an identified object id at each pixel, or else zero if we could not conclusively identify a single object.  We summarize the pixel mask with a "coverage" image.  The coverage image is white where we managed to identify an object, and black where we could not. 
+We compute an object pixel mask that has at each pixel an id for the identified object, or else zero if we could not conclusively identify an object.  We summarize the pixel mask with a "coverage" image.  The coverage image is white where we managed to identify an object, and black where we could not. 
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/mask/mask-coverage.png]]
 
@@ -77,11 +77,11 @@ The basic illumination image is simply the rendered radiance image with the refl
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-raw.png]]
 
-As with the reflectance image, we have to deal with the ambiguous pixels at the edges between objects.  We use the same interpolation from nearby non-gap pixels that we used for reflectances.
+As with the reflectance image, we have to deal with the ambiguous pixels at the edges between objects.  We use the same technique we used for reflectances, interpolation from nearby non-gap pixels.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-interp.png]]
 
-The illumination images reveal geometric variations across the surface of each object.  We can ignore the geometric variations by computing the mean illumination within each object.  We use the object pixel mask to identify which image regions to average across.  Again, we interpolate the gap pixels.
+The illumination images reveal geometric variations across the surface of each object.  We can ignore the geometric variations by computing the mean illumination across each object.  We use the object pixel mask to identify which image regions to average across.  Again, we interpolate the gap pixels.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-mean-interp.png]]
 
@@ -102,11 +102,11 @@ Here is the "M" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-m.png]]
 
-And here is the illumination "S" component:
+And here is the "S" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-s.png]]
 
-See function [MakeRecipeLMSImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeLMSImages.m)
+See function [MakeRecipeLMSImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeLMSImages.m).
 
 #### DKL Images
 We are also interested in perceptual responses to our computed images.  We can model some responses by converting our LMS images to DKL color space.  This gives us an "l" image related to luminance, an "rg" image related to red-green color variation, and a "by" image related to blue-yellow color variation.
@@ -119,12 +119,12 @@ For example, here is the "l" component of the illumination image:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-l.png]]
 
-Here is the illumination "rg" component:
+Here is the "rg" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-rg.png]]
 
-And here is the illumination "by" component:
+And here is the "by" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-by.png]]
 
-See function [MakeRecipeDKLImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeDKLImages.m)
+See functions [MakeRecipeDKLImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeDKLImages.m) and [rtbDKLTutorial](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/rtbDKLTutorial.m).
