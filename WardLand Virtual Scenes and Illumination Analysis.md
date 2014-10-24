@@ -39,22 +39,20 @@ As a check on our intuition, we also render a "boring" variation on the main ren
 #### Mask Rendering
 For later analyses, we want to know which 3D-modeled object is located behind each pixel in the output image.  We can determine this if we assign a unique, easy-to-identify reflectance to each object.  So for the "mask" rendering we clobber all of the materials in the scene and assign a unique single-band reflectance to each object.  We also clobber all of the lighting spectra and assign unit intensity at all wavelengths.  This enables us to produce pixel objects masks, below.
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/mask-1.png]]
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/mask/mask-1-srgb.png]]
 
 In this example, we have fewer than 31 objects in the scene.  Since we're rendering with 31 spectral planes, we have enough single-band reflectances to go around.  When we have more than 31 objects, we perform multiple mask renderings and stack them up during analysis.
 
-Sequence of representative images. For each:
- * where it came from and how we computed it
- * why we computed it
+### Analysis
+After all renderings are done, we move on to image analysis.
 
-radiance images:
- - radiance main - the "main" rendering of the scene
- - radiance diffuse - same, but ignoring specular reflectances for analysis for now
- - radiance boring - all materials clobbered to matte gray as intuition check
+#### Object Pixel Masks
+We analyze each pixel in the mask rendering to pick which 3D-modeled object is behind it.  Often this is obvious: we see reflected radiance in a single spectral band and we choose the object that had the corresponding single-band reflectance.  At the edges between objects this is less obvious because multiple objects may have reflected radiance into the same pixel.
 
-mask images:
- - mask 1 - all materials clobbered to unique single-band matte for object identification 
- - mask coverage - computed summary of where we identified objects and where ambiguous
+We compute an object pixel mask that has an identified object id at each pixel, or else zero if we could not conclusively identify a single object.  We summarize the pixel mask with a "coverage" image.  The coverage image is white where we managed to identify an object, and black where we could not. 
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/mask/mask-coverage.png]]
+
 
 reflectance images:
  - reflectance diffuse raw - reflectance "seen" by each pixel, "rendered" under spatially and spectrally flat, unit illuminant
