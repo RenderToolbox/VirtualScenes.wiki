@@ -16,6 +16,8 @@ Each time we generate a Virtual Scene, we do the following:
 
 We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/DavidBrainard/RenderToolbox3/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
 
+See functions [MakeIlluminationImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeIlluminationImages.m) and [BuildVirtualSceneRecipe](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Utilities/BuildVirtualSceneRecipe.m)
+
 ### Rendering
 Once we have the Virtual Scene recipe, we can render the scene.  We actually make several rendering passes for each recipe, in order to enable certain analyses.
 
@@ -53,6 +55,8 @@ We compute an object pixel mask that has an identified object id at each pixel, 
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/mask/mask-coverage.png]]
 
+See function [MakeRecipeObjectMasks](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeObjectMasks.m).
+
 #### Reflectance Images
 Once we have the object pixel mask, we can form a "reflectance" image.  This is a multi-spectral image that records the reflectance of the object behind each pixel in the matte rendering.  We form the reflectance image by building a table of diffuse reflectances, one for each object in the scene, and then using the object pixel mask to index the table of reflectances.
 
@@ -63,6 +67,8 @@ The reflectance image contains a unit-less reflectance spectrum for each pixel. 
 The reflectance image contains gaps everywhere the object pixel mask contains gaps.  We fill in each gap pixel as the median of nearby non-gap pixels.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/reflectance/diffuse-interp.png]]
+
+See function [MakeRecipeIlluminationImage](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeIlluminationImage.m).
 
 #### Illumination Images
 Now that we have rendered radiance images and computed reflectance images, we can compute the illumination images we're interested in.
@@ -78,7 +84,9 @@ As with the reflectance image, we have to deal with the ambiguous pixels at the 
 The illumination images reveal geometric variations across the surface of each object.  We can ignore the geometric variations by computing the mean illumination within each object.  We use the object pixel mask to identify which image regions to average across.  Again, we interpolate the gap pixels.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-mean-interp.png]]
- 
+
+See function [MakeRecipeIlluminationImage](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeIlluminationImage.m).
+
 #### LMS Images
 We are interested in photoreceptor responses to our computed images.  We can model these responses using measured photoreceptor sensitivities.
 
@@ -98,6 +106,8 @@ And here is the illumination "S" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-s.png]]
 
+See function [MakeRecipeLMSImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeLMSImages.m)
+
 #### DKL Images
 We are also interested in perceptual responses to our computed images.  We can model some responses by converting our LMS images to DKL color space.  This gives us an "l" image related to luminance, an "rg" image related to red-green color variation, and a "by" image related to blue-yellow color variation.
 
@@ -116,3 +126,5 @@ Here is the illumination "rg" component:
 And here is the illumination "by" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-by.png]]
+
+See function [MakeRecipeDKLImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeDKLImages.m)
