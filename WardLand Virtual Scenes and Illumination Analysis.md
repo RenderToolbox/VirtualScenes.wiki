@@ -9,9 +9,8 @@ Description of how random scene elements are chosen and combined
  * choose several Ward materials
  * randomly deal out light spectra to known emitters
  * randomly deal out Ward materials to known objects 
-
 Description of each rendering pass and why we render it
- * main scene
+ * main scene [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/main.png]]
  * matte-only scene
  * boring scene
  * mask scene(s)
