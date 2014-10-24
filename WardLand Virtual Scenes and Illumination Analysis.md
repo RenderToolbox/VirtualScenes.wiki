@@ -53,10 +53,16 @@ We compute an object pixel mask that has an identified object id at each pixel, 
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/mask/mask-coverage.png]]
 
+#### Reflectance Images
+Once we have the object pixel mask, we can form a "reflectance" image.  This is a multi-spectral image that records the reflectance of the object behind each pixel in the matte rendering.  We form the reflectance image by building a table of diffuse reflectances, one for each object in the scene, and then using the object pixel mask to index the table of reflectances.
 
-reflectance images:
- - reflectance diffuse raw - reflectance "seen" by each pixel, "rendered" under spatially and spectrally flat, unit illuminant
- - reflectance diffuse interp - fill in the gaps by taking mean over sliding window
+The reflectance image contains a unit-less reflectance spectrum for each pixel.  We imagine this as a flat "poster" model of the matte scene.  For visualization, we can imagine rendering the poster model under spatially and spectrally uniform illumination.  That is, we ignore the units and convert the reflectance image to sRGB as though it were a radiance image.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/reflectance/diffuse-raw.png]]
+
+The reflectance image contains gaps everywhere the object pixel mask contains gaps.  We fill in each gap pixel as the median of nearby non-gap pixels.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/reflectance/diffuse-interp.png]]
 
 illumination images:
  - illumination diffuse interp - divide out the reflectance image from the matte rendering, what's left is incident illumination, should resemble boring radiance rendering, except for colorful interreflections
