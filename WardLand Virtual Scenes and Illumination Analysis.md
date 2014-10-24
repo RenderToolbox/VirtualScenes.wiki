@@ -17,20 +17,31 @@ Each time we generate a Virtual Scene, we do the following:
 We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/DavidBrainard/RenderToolbox3/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
 
 ### Rendering
-Once we have the Virtual Scene recipe, we can render the scene.  We actually make several rendering passes for each recipe, in order to facilitate analysis.
+Once we have the Virtual Scene recipe, we can render the scene.  We actually make several rendering passes for each recipe, in order to enable certain analyses.
 
 #### Main Rendering
-We render the "main" scene.  This is the rendering you might expect in the first place.  It uses all of the objects, lights, and colors chosen above.  For example, here is a main rendering for out Indoor Plant base scene, with four inserted objects (3 barrels and a children's ring toy):
+The "main" scene rendering is the rendering you might expect in the first place.  It uses all of the objects, lights, and colors chosen above.  For example, here is a main rendering for out Indoor Plant base scene, with four inserted objects (3 barrels and a children's ring toy):
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/main.png]]
 
 The main rendering uses path tracing light integration, 31 spectral planes, and enough lighting samples to "look good".  This image was rendered by the Mitsuba renderer and converted to sRGB for visualization.  The same is true of other renderings below.
 
-Description of each rendering pass and why we render it
- * main scene 
- * matte-only scene
- * boring scene
- * mask scene(s)
+#### Matte Rendering
+We repeat the "main" rendering for each scene, but this time we use only the diffuse reflectance component of each Ward material.  Ignoring the randomness of the rendering process, this "matte" rendering should be equal to the main rendering minus the illumination due to specular reflectances.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/diffuse.png]]
+
+#### Boring Rendering
+As a check on our intuition, we also render a "boring" variation on the main rendering.  For this rendering we clobber all of the materials in the scene and assign a boring matte material with 50% reflectance at all wavelengths.  This rendering should resemble the matte rendering in terms of lighting and geometry, but not in terms of interesting object reflectances.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/boring.png]]
+
+#### Mask Rendering
+For later analyses, we want to know which 3D-modeled object is located behind each pixel in the output image.  We can determine this if we assign a unique, easy-to-identify reflectance to each object.  So for the "mask" rendering we clobber all of the materials in the scene and assign a unique single-band reflectance to each object.  We also clobber all of the lighting spectra and assign unit intensity at all wavelengths.  This enables us to produce pixel objects masks, below.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/mask-1.png]]
+
+In this example, we have fewer than 31 objects in the scene.  Since we're rendering with 31 spectral planes, we have enough single-band reflectances to go around.  When we have more than 31 objects, we perform multiple mask renderings and stack them up during analysis.
 
 Sequence of representative images. For each:
  * where it came from and how we computed it
