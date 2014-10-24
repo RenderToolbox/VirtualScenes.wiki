@@ -2,7 +2,7 @@ We randomly generate 3D Virtual Scenes, render them, and analyze the illuminatio
 
 Our Virtual Scene generation and analysis code is [here at RenderToolboxDevelop](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes).  This relies on [RenderToolbox3](https://github.com/DavidBrainard/RenderToolbox3) and [Psychtoolbox](http://psychtoolbox.org/).
 
-### What is a Virutal Scene?
+### What is a Virtual Scene?
 What we mean by "Virtual Scene" is a 3D-modeled base scene (like a room) that contains 3D-modeled objects objects (like a xylophone and a plant).  We get our base scenes and objects from a repository that we created of [base scenes](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/BaseScenes) and [objects](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/Objects).  These represent free 3D models that we downloaded and then cleaned up or "tamed" to make them easier for our code to work with.
 
 An important feature of Virtual Scenes is that we can generate lots of them automatically.  Each scene will have a unique combination of object geometries, lighting spectra, and object reflectances.
@@ -64,9 +64,22 @@ The reflectance image contains gaps everywhere the object pixel mask contains ga
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/reflectance/diffuse-interp.png]]
 
-illumination images:
- - illumination diffuse interp - divide out the reflectance image from the matte rendering, what's left is incident illumination, should resemble boring radiance rendering, except for colorful interreflections
- - illumination diffuse mean interp - flatten illumination within each object by taking means under each object mask 
+#### Illumination Images
+Now that we have rendered radiance images and computed reflectance images, we can compute the illumination images we're interested in.
+
+The basic illumination image is simply the rendered radiance image with the reflectance image "divided out".  This uses the principle that the spectrum of radiance reflected from each object should be equal to the element-wise product of the object's reflectance spectrum and the spectrum of illumination arriving at the object.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-raw.png]]
+
+As with the reflectance image, we have to deal with the ambiguous pixels at the edges between objects.  We use the same interpolation from nearby non-gap pixels that we used for reflectances.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-interp.png]]
+
+The illumination images reveal geometric variations across the surface of each object.  We can ignore the geometric variations by computing the mean illumination within each object.  We use the object pixel mask to identify which image regions to average across.  Again, we interpolate the gap pixels.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-mean-interp.png]]
+ 
+
 
 lms images:
  - lms diffuseIlluminationInterp l - convert multi-spectral illumination image to lms cone responses
