@@ -79,14 +79,40 @@ The illumination images reveal geometric variations across the surface of each o
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-mean-interp.png]]
  
+#### LMS Images
+We are interested in photoreceptor responses to our computed images.  We can model these responses using measured photoreceptor sensitivities.
 
+We compute LMS images for our reflectance image, our illumination image, and our illumination-per-object image.  We compute each of these as the image slice at each spectral plane, weighted by the sensitivity of the L, M, or S cone receptor at the corresponding wavelength.
 
-lms images:
- - lms diffuseIlluminationInterp l - convert multi-spectral illumination image to lms cone responses
- - lms diffuseIlluminationInterp m
- - lms diffuseIlluminationInterp s
+For visualization, we divide the computed LMS image by its max value.  This allows the image to fill the entire [0 1] grayscale range.  We use the same divisor for L, M, and S planes, so that their relative magnitudes are preserved in the visualization.
 
-dkl images:
- - dkl diffuseIlluminationInterp d - convert lms image to dkl space with luminance and color pairs
- - dkl diffuseIlluminationInterp k
- - dkl diffuseIlluminationInterp l
+For example, here is the "L" component of the illumination image:
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-l.png]]
+
+Here is the "M" component:
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-m.png]]
+
+And here is the illumination "S" component:
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-s.png]]
+
+#### DKL Images
+We are also interested in perceptual responses to our computed images.  We can model some responses by converting our LMS images to DKL color space.  This gives us an "l" image related to luminance, an "rg" image related to red-green color variation, and a "by" image related to blue-yellow color variation.
+
+We compute DKL images for our reflectance image, our illumination image, and our illumination-per-object image.
+
+For visualization we shift and scale each image separately to occupy most of the [0 1] grayscale range.
+
+For example, here is the "l" component of the illumination image:
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-l.png]]
+
+Here is the illumination "rg" component:
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-rg.png]]
+
+And here is the illumination "by" component:
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-by.png]]
