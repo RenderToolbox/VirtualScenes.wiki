@@ -28,6 +28,8 @@ The "main" scene rendering is the rendering you might expect in the first place.
 
 The main rendering uses path tracing light integration, 31 spectral planes, and enough lighting samples to "look good".  This image was rendered by the Mitsuba renderer and converted to sRGB for visualization.  The same is true of other renderings below.
 
+This image illustrates a 'feature' of our object placement process, namely that it does not respect physical object boundaries, so that two objects may overlap in the 3D scene space in a manner that is not physically realistic.  This can be seen here by the fact that one of the plant's leaves protrudes through the inserted barrel.
+
 #### Matte Rendering
 We repeat the "main" rendering for each scene, but this time we use only the diffuse reflectance component of each Ward material.  Ignoring the randomness of the rendering process, this "matte" rendering should be equal to the main rendering minus the illumination due to specular reflectances.
 
