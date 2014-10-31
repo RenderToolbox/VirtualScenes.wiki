@@ -73,15 +73,17 @@ The reflectance image contains gaps everywhere the object pixel mask contains ga
 See function [MakeRecipeIlluminationImage](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeIlluminationImage.m).
 
 #### Illumination Images
-Now that we have rendered radiance images and computed reflectance images, we can compute the illumination images we're interested in.
+Once we have rendered radiance images and computed reflectance images, we can compute what we call 'illumination' images.  These are of potential interest for those thinking about computational color constancy, where often we consider analyses based in the 2D image plane, and consider the possibility of separating images into reflectance and illumination planes (intrinsic images) that when multiplied together pixel by pixel produce the actual image.  We do this analysis after stripping off the specular component as described above.
 
-The basic illumination image is simply the rendered radiance image with the reflectance image "divided out".  This uses the principle that the spectrum of radiance reflected from each object should be equal to the element-wise product of the object's reflectance spectrum and the spectrum of illumination arriving at the object.
+The basic illumination image is simply the rendered matte radiance image with the reflectance image "divided out".  This uses the principle that the spectrum of radiance reflected from each object should be equal to the element-wise product of the object's reflectance spectrum and the spectrum of illumination arriving at the object, if we are thinking in the 2D image plane.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-raw.png]]
 
-As with the reflectance image, we have to deal with the ambiguous pixels at the edges between objects.  We use the same technique we used for reflectances, interpolation from nearby non-gap pixels.
+As with the reflectance image, we have to deal with the ambiguous pixels at the edges between objects.  We use the same technique we used for reflectances, interpolation from nearby non-gap pixels, based on the object mask we generated above.  
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-interp.png]]
+
+The image scaling of the two versions of the illumination image shown here differs because in each we normalize by the maximum value, and before the interpolation there are some extreme pixel values.
 
 The illumination images reveal geometric variations across the surface of each object.  We can ignore the geometric variations by computing the mean illumination across each object.  We use the object pixel mask to identify which image regions to average across.  Again, we interpolate the gap pixels.
 
@@ -110,6 +112,8 @@ And here is the "S" component:
 
 See function [MakeRecipeLMSImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeLMSImages.m).
 
+In addition to the LMS images for visualization, we produce a Matlab .mat file that has the actual image values for further analysis.
+
 #### DKL Images
 We are also interested in perceptual responses to our computed images.  We can model some responses by converting our LMS images to DKL color space.  This gives us an "l" image related to luminance, an "rg" image related to red-green color variation, and a "by" image related to blue-yellow color variation.
 
@@ -130,3 +134,5 @@ And here is the "by" component:
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-by.png]]
 
 See functions [MakeRecipeDKLImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeDKLImages.m) and [rtbDKLTutorial](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/rtbDKLTutorial.m).
+
+In addition to the DKL images for visualization, we produce a Matlab .mat file that has the actual image values for further analysis.
