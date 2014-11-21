@@ -1,9 +1,9 @@
 We randomly generate 3D Virtual Scenes, render them, and analyze the illumination in the renderings.  Here is an overview of our process with images, pointers to code, and a description of each step.
 
-Our Virtual Scene generation and analysis code is [here at RenderToolboxDevelop](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes).  This relies on [RenderToolbox3](https://github.com/DavidBrainard/RenderToolbox3) and [Psychtoolbox](http://psychtoolbox.org/).
+Our Virtual Scene generation and analysis code is [here at RenderToolboxDevelop](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox).  This relies on [RenderToolbox3](https://github.com/DavidBrainard/RenderToolbox3) and [Psychtoolbox](http://psychtoolbox.org/).
 
 ### What is a Virtual Scene?
-What we mean by "Virtual Scene" is a 3D-modeled base scene (like a room) that has 3D-modeled objects inserted into it (like a xylophone and a plant).  We get our base scenes and objects from a repository that we created of [base scenes](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/BaseScenes) and [objects](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenes/Objects).  These repositories contain free 3D models that we downloaded and then cleaned up or "tamed" to make them easier for our code to work with.
+What we mean by "Virtual Scene" is a 3D-modeled base scene (like a room) that has 3D-modeled objects inserted into it (like a xylophone and a plant).  We get our base scenes and objects from a [repository](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/ModelRepository) that we created of base scenes and objects.  These repositories contain free 3D models that we downloaded and then cleaned up or "tamed" to make them easier for our code to work with.
 
 An important feature of Virtual Scenes is that we can generate lots of them automatically.  Each scene will have a unique combination of object geometries, lighting spectra, and object reflectances.
 
@@ -16,7 +16,7 @@ Each time we generate a Virtual Scene, we do the following:
 
 We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/DavidBrainard/RenderToolbox3/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
 
-See functions [MakeIlluminationImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeIlluminationImages.m) and [BuildVirtualSceneRecipe](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Utilities/BuildVirtualSceneRecipe.m).
+See functions [MakeWardLandReferenceRecipes](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLandFrozen/MakeWardLandReferenceRecipes.m) and [BuildWardLandRecipe](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/BuildWardLandRecipe.m).
 
 ### Rendering
 Once we have the Virtual Scene recipe, we can render the scene.  We actually make several rendering passes for each recipe, in order to enable certain analyses.
@@ -57,7 +57,7 @@ We compute an object pixel mask that has at each pixel an id for the identified 
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/mask/mask-coverage.png]]
 
-See function [MakeRecipeObjectMasks](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeObjectMasks.m).
+See function [MakeRecipeObjectMasks](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/MakeRecipeObjectMasks.m).
 
 #### Reflectance Images
 Once we have the object pixel mask, we can form a "reflectance" image.  This is a multi-spectral image that records the reflectance of the object behind each pixel in the matte rendering.  We form the reflectance image by building a table of diffuse reflectances, one for each object in the scene, and then using the object pixel mask to index the table of reflectances.
@@ -70,7 +70,7 @@ The reflectance image contains gaps everywhere the object pixel mask contains ga
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/reflectance/diffuse-interp.png]]
 
-See function [MakeRecipeIlluminationImage](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeIlluminationImage.m).
+See function [MakeRecipeIlluminationImage](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/MakeRecipeIlluminationImage.m).
 
 #### Illumination Images
 Once we have rendered radiance images and computed reflectance images, we can compute what we call 'illumination' images.  These are of potential interest for those thinking about computational color constancy, where often we consider analyses based in the 2D image plane, and consider the possibility of separating images into reflectance and illumination planes (intrinsic images) that when multiplied together pixel by pixel produce the actual image.  We do this analysis after stripping off the specular component as described above.
@@ -89,7 +89,7 @@ The illumination images reveal geometric variations across the surface of each o
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/illumination/diffuse-mean-interp.png]]
 
-See function [MakeRecipeIlluminationImage](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeIlluminationImage.m).
+See function [MakeRecipeIlluminationImage](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/MakeRecipeIlluminationImage.m).
 
 #### LMS Images
 We are interested in photoreceptor responses to our computed images.  We can model these responses using measured photoreceptor sensitivities.
@@ -110,7 +110,7 @@ And here is the "S" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-s.png]]
 
-See function [MakeRecipeLMSImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeLMSImages.m).
+See function [MakeRecipeLMSImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/MakeRecipeLMSImages.m).
 
 In addition to the LMS images for visualization, we produce a Matlab .mat file that has the actual image values for further analysis.
 
@@ -133,6 +133,6 @@ And here is the "by" component:
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-by.png]]
 
-See functions [MakeRecipeDKLImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/IlluminationImage/MakeRecipeDKLImages.m) and [rtbDKLTutorial](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenes/Examples/rtbDKLTutorial.m).
+See functions [MakeRecipeDKLImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/MakeRecipeDKLImages.m) and [rtbDKLTutorial](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/DKLTutorial/rtbDKLTutorial.m).
 
 In addition to the DKL images for visualization, we produce a Matlab .mat file that has the actual image values for further analysis.
