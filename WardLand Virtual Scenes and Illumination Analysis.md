@@ -153,5 +153,6 @@ We record all of the factoids that Mitsuba makes available.  They are:
  * shapeIndex -- similar to our object pixel mask
  * uv -- the surface UV coordinates as used for texture mapping
 
-Here is a montage with a false color (except for albedo) image for each factoid:
+Here is a montage with a false color (except for albedo) image for each factoid.  It's large, so you may wish to right-click and open it in a new window or tab.
+
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/factoids.png]]
