@@ -136,3 +136,22 @@ And here is the "by" component:
 See functions [MakeRecipeDKLImages](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/MakeRecipeDKLImages.m) and [rtbDKLTutorial](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/DKLTutorial/rtbDKLTutorial.m).
 
 In addition to the DKL images for visualization, we produce a Matlab .mat file that has the actual image values for further analysis.
+
+#### "Factoids"
+The Mitsuba renderer has a nice feature called the field integrator which allows us to extract extra data about a scene during rendering.  We call these extra data "factoids".
+
+The idea of a factoid is that for each output pixel, we get to look up a property of the scene object underneath that pixel.  We can visualize each factoid as a false color image.  Some of the factoid images resemble our object pixel masks and reflectance images.
+
+We record all of the factoids that Mitsuba makes available.  They are:
+ * albedo -- similar to our reflectance images
+ * distance -- distance from the camera to the surface under each pixel
+ * geoNormal -- the surface normal as used in geometric calculations
+ * shNormal -- the interpolated surface normal as used in shading calculations
+ * position -- the surface XYZ position in scene coordinates
+ * relPosition -- the surface XYZ position in camera coordinates
+ * primIndex -- identifies the low-level primitive shape that the surface belongs to
+ * shapeIndex -- similar to our object pixel mask
+ * uv -- the surface UV coordinates as used for texture mapping
+
+Here is a montage with a false color (except for albedo) image for each factoid:
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/factoids.png]]
