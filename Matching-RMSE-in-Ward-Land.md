@@ -2,9 +2,11 @@ We took a [Ward Land](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki
 
 We did four independent rendering sweeps.  Each began with the reference condition, then varied one 3D scene parameter in regular steps.  The sweeps were:
  * **reflectance** - Vary the diffuse surface reflectance spectrum of a [Blobbie](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/Blobbies) object from purpleish to pinkish.
- * **illumination** - Vary the illumination spectrum of the overhead area light from a yellowish "Sun" light to an blueish "Sky" light.
+ * **illumination** - Vary the illumination spectrum of the overhead area light from a dim, yellowish "Sun" light to a bright, blueish "Sky" light.
  * **camera** - Slightly translate the camera.
  * **scale** - Apply a scale factor to the Blobbie object.
+
+The Blobbie of interest was always the middle Blobbie on the right of the image.
 
 We looked two different flavors of RMSE.  The "global" RMSE considers all image pixels.  The "local" RMSE considers only the pixels above one particular object of interest (a purple blob).
 
