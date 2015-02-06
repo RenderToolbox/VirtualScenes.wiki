@@ -26,7 +26,7 @@ Here is "global" RMSE against lambda, for all four sweeps:
 
 And here is "local" RMSE against lambda, for all four sweeps:
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-global-images.png]]
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-local-vs-lambda.png]]
 
 As we expected, global and local RMSE look different.  Some informal observations:
 
@@ -43,7 +43,7 @@ We chose an arbitrary target RMSE and looked up renderings with RMSE closest to 
 
 Here are four target images that all have approximately the same global RMSE.
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-local-vs-lambda.png]]
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-global-images.png]]
 
 And here are four target images that all have approximately the same local RMSE.
 
