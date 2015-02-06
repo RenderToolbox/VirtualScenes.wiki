@@ -1,15 +1,14 @@
 We took a [Ward Land](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Virtual-Scenes-and-Illumination-Analysis) scene and did a few rendering sweeps that each varied one 3D scene parameter.  We looked at the effect of each sweep on the multi-spectral image RMSE relative to a reference.  Then we chose a target RMSE and visually compared the renderings with RMSE closest to the target.
 
 We did four independent rendering sweeps.  Each began with the reference condition, then varied one 3D scene parameter in regular steps.  The sweeps were:
- * **reflectance** - Vary the diffuse surface reflectance spectrum of a [Blobbie](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/Blobbies) object from purpleish to pinkish.
+ * **reflectance** - Vary the diffuse surface reflectance spectrum of a [Blobbie](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/Blobbies) of interest from purplish to pinkish.
  * **illumination** - Vary the illumination spectrum of the overhead area light from a dim, yellowish "Sun" light to a bright, blueish "Sky" light.
  * **camera** - Slightly translate the camera.
- * **scale** - Apply a scale factor to the Blobbie object.
+ * **scale** - Apply a scale factor to the Blobbie of interest.
 
-The Blobbie of interest was always the middle Blobbie on the right of the image.
+We looked two different flavors of RMSE.  The "global" RMSE considers all image pixels.  The "local" RMSE considers only the pixels above the Blobbie of interest.
 
-We looked two different flavors of RMSE.  The "global" RMSE considers all image pixels.  The "local" RMSE considers only the pixels above one particular object of interest (a purple blob).
-
+The Blobbie of interest was always the middle, purplish Blobbie on the right of the image.
 ### The Renderings
 Here is a montage with sRGB representations of all the renderings we used in this analysis.
 
@@ -32,13 +31,15 @@ And here is "local" RMSE against lambda, for all four sweeps:
 
 As we expected, global and local RMSE look different.  Some informal observations:
 
-Blobbie reflectance had a modest effect on global RMSE but a big effect on local RMSE.  This seems right because the reflectance is a local thing.
+Blobbie reflectance had a weak effect on global RMSE but a big effect on local RMSE.  This seems right because the reflectance change was concentrated at the Blobbie of interest.
 
 Overhead illumination spectrum dominated the global RMSE.  This seems right because overhead illumination touches every pixel.  The effect is diminished for local RMSE.  This seems right because the Blobbie of interest is "darker" than other objects in the scene.  It should compress changes in illumination.
 
 Camera movement has roughly the same effect on local and global RMSE.
 
-Blobbie scale had a weak effect on global RMSE.  Like Blobbie reflectance, the scale is a local thing.  Blobbie scale also had a weak effect of local RMSE.  Since the scale sweep causes the Blobbie to grow, the pixels under consideration remain purpleish.  If the scale sweep had caused the Blobbie to shrink instead, this would have introduced background into the Blobbie region, and the effect might have been different.
+Blobbie scale had a weak effect on global RMSE.  Like Blobbie reflectance, the scale change is concentrated at the Blobbie of interest.
+
+Blobbie scale also had a weak effect of local RMSE.  Since the scale sweep causes the Blobbie to grow, the pixels in the region of interest remained purplish.  If instead the scale sweep had caused the Blobbie to shrink, this would have introduced background into the region of interest, and the effect might have been greater.
 
 ### Target Renderings
 We chose an arbitrary target RMSE and looked up renderings with RMSE closest to this target.  For visual comparison, we converted to sRGB and juxtaposed the target with the reference.
