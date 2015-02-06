@@ -17,7 +17,7 @@ Here is a montage with sRGB representations of all the renderings we used in thi
 
 Each column shows one rendering sweep.  From left to right, its reflectance, illumination, camera, and scale.
 
-Each row has a particular "lambda" value.  The top row has lambda = 0, which is always the reference condition.  The bottom row has lambda = 1, which is always the most extreme condition for each sweep.  Intermediate rows all have the same lambda value.
+Each row has a particular "lambda" value.  The top row has lambda = 0, which is always the reference condition.  The bottom row has lambda = 1, which is always the most extreme condition for each sweep.  Lambda alway increases from top to bottom, and is fixed within each row.
 
 ### RMSE vs Lambda
 For each sweep, we looked at the effect of lambda value on RMSE.  We did this for both flavors of RMSE.
