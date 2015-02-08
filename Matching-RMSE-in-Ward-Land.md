@@ -6,7 +6,7 @@ We did four independent rendering sweeps.  Each began with the reference conditi
  * **camera** - Slightly translate the camera.
  * **scale** - Apply a scale factor to the Blobbie of interest.
 
-We looked two different flavors of RMSE.  The "global" RMSE considers all image pixels.  The "local" RMSE considers only the pixels above the Blobbie of interest.
+We looked two different flavors of RMSE.  The "global" RMSE considers all image pixels.  The "local" RMSE considers only the pixels above the Blobbie of interest, with these pixels computed once in the original image and then held fixed across the sweeps.
 
 The Blobbie of interest was always the middle, purplish Blobbie on the right of the image.
 ### The Renderings
