@@ -6,17 +6,17 @@ We did four independent rendering sweeps.  Each began with the reference conditi
  * **camera** - Slightly translate the camera.
  * **scale** - Apply a scale factor to the Blobbie of interest.
 
-We looked two different flavors of RMSE.  The "global" RMSE considers all image pixels.  The "local" RMSE considers only the pixels above the Blobbie of interest, with these pixels computed once in the original image and then held fixed across the sweeps.
+We looked two different flavors of RMSE.  The "global" RMSE considers all image pixels.  The "local" RMSE considers only the pixels above the Blobbie of interest, with these pixels computed once in the reference condition and then held fixed across the sweeps.
 
 The Blobbie of interest was always the middle, purplish Blobbie on the right of the image.
 ### The Renderings
 Here is a montage with sRGB representations of all the renderings we used in this analysis.
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/MatchedRMSEs.png]]
-
 Each column shows one rendering sweep.  From left to right, its reflectance, illumination, camera, and scale.
 
 Each row has a fixed "lambda" value.  The top row has lambda = 0, which is always the reference condition.  Lambda always increases downwards.  The bottom row has lambda = 1, which is always the most extreme condition for each sweep.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/MatchedRMSEs.png]]
 
 ### RMSE vs Lambda
 For each sweep, we looked at the effect of lambda value on RMSE.  We did this for both flavors of RMSE.
@@ -33,7 +33,7 @@ As we expected, global and local RMSE look different.  Some informal observation
 
 Blobbie reflectance had a weak effect on global RMSE but a big effect on local RMSE.  This seems right because the reflectance change was concentrated at the Blobbie of interest.
 
-Overhead illumination spectrum dominated the global RMSE.  This seems right because overhead illumination touches every pixel.  The effect is diminished for local RMSE.  This seems right because the Blobbie of interest is "darker" than other objects in the scene.  It should compress changes in illumination.
+Overhead illumination spectrum dominated the global RMSE.  This seems right because overhead illumination touches every pixel.  The effect is diminished for local RMSE.  This seems right because the Blobbie of interest is "darker" than other objects in the scene and multiplication by small numbers compresses the effect of changes in illumination.
 
 Camera movement has roughly the same effect on local and global RMSE.
 
