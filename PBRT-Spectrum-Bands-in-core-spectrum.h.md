@@ -3,7 +3,7 @@ Sometimes we re-build PBRT in order to change how it samples the spectrum -- how
 Here are some quick notes to help us remember what changes we made and why.  Putting these here on the wiki should be more convenient that making lots of notes in the source code or having to dig around in version control.
 
 #### Original PBRT version 2
-The original declarations in PBRT version 2 specify 30 spectrum bands in the range 400nm - 700nm.
+The [original declarations in PBRT version 2](https://github.com/mmp/pbrt-v2/blob/master/src/core/spectrum.h) specify 30 spectrum bands in the range 400nm - 700nm.
 
 If we interpret `sampledLambdaStart` and `sampledLambdaEnd` as band edges, then each band is a bit wider than 10nm.
 
