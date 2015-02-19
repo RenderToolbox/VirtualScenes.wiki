@@ -16,7 +16,11 @@ static const int nSpectralSamples = 30;
 ```
 
 #### RenderToolbox3 Typical
-For RenderToolbox3, we typically specify 31 bands over a slightly wider range.  Each band is still a bit wider than 10nm.
+For RenderToolbox3, we typically specify 31 bands over a slightly wider range.
+
+Each band is still a bit wider than 10nm.
+
+**Note:** this is what we [recommend](https://github.com/DavidBrainard/RenderToolbox3/wiki/Spectrum-Bands), but it seems possibly wrong.  On the Matlab side, we interpret each band as exactly 10nm wide.
 
 `core/spectrum.h`
 ```
