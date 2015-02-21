@@ -10,9 +10,9 @@ The net result is that we have a whole bunch of multi-spectral images that we ca
 #### Spatial Frequency Analysis
 For each rendering, we took the multi-spectral image and converted to CIE XYZ space.  We used the luminance / Y image plane for this spatial frequency analysis.
 
-The spatial frequency used Matlab's fft2() and fftshift() functions.  These give us a 2D frequency domain images of our luminance images.  We ignore the phase component of these images and consider only the amplitude.  We also normalized each image by its mean value.
+We used Matlab's fft2() and fftshift() functions on the luminance images.  These gave us 2D frequency domain images.  We ignores the phase component of these images and considers only the amplitude.  We also normalized each frequency domain image by its mean value.
 
-We summarized the spatial frequency distributions by considering concentric "rings" about the center of each frequency domain image.  Each pixel belongs to a particular ring.  For each ring we plot the mean spatial frequency (i.e. distance to center) and mean amplitude.  Since we're using rings, our analysis ignores orientation in the 2D images.
+We summarized the spatial frequency distributions by considering concentric "rings" about the center of each frequency domain image.  Each pixel belongs to a particular ring.  For each ring we plot the mean spatial frequency (i.e. distance to center) and mean amplitude.  Since we're using rings, our analysis ignores orientation in the 2D frequency domain images.
 
 We ran these analyses using functions in the [WardLandFourier](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/WardLandFourier) example folder.
 
