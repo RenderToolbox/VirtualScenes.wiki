@@ -43,7 +43,7 @@ As we would expect / hope, this suppresses the higher spatial frequencies.
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/blurred-ward.png]]
 
 #### Comparison of Distributions
-This is a lot of renderings and plots.  Here is one summary.
+We have a whole lot of renderings and plots above.  Here is one summary.
 
 This shows all of the same spatial frequency distributions as above, but collected together by recipe.  This makes it easier to compare distributions.
 
