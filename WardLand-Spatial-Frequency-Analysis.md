@@ -45,6 +45,8 @@ This is a lot of renderings and plots.  Here is one summary.
 
 This shows all of the same spatial frequency distributions as above, but collected together by recipe.  This makes it easier to compare distributions.
 
-It seems that the blurring filter had the only large effect on the distributions.
+For a given recipe, it seems that the blurring filter had the only large effect on frequency distributions.
+
+The recipes themselves also have a large effect.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/distribution-comparisons.png]]
