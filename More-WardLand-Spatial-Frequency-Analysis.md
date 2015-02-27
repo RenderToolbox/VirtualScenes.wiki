@@ -7,7 +7,7 @@ They spatial frequency analysis we did earlier: [WardLand Spatial Frequency Anal
 #### Blobbies
 We analyzed various rendered and computed images from our Blobbies WardLand scene.  For comparison, we also analyzed two natural images.
 
-The first row shows luminance for a natural image of a road.  The second row shows luminance for a natural image taken through a chain-linked fence.
+The first row shows luminance for a natural image of a road.  The second row shows luminance for a natural image taken through a chain-linked fence.  The natural images are arbitrarily cropped to have the same pixel dimensions as our rendered and computed artificial images.
 
 The third row shows luminance for the "ward" condition of our Blobbies WardLand scene.  The fourth row shows luminance for the "boring" condition of the same scene.
 
@@ -23,6 +23,6 @@ This figure collects all of the spatial frequency distributions from above, for 
 There are perhaps 3 groups of curves:
  * ward, boring, and DKL image curves retain the highest amplitudes at high spatial frequencies.
  * illumination and reflectance image curves drop quickly to low amplitudes at relatively low spatial frequencies.
- * natural image curves cur across the two other groups.  They have shallower "bellies" than our synthetic images.
+ * natural image curves cur across the two other groups.  They have shallower "bellies" than our artificial images.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/natual-images-comparisons.png]]
