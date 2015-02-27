@@ -5,4 +5,6 @@ These incorporate natural images found at the [UPenn Natural Image Database] (ht
 They spatial frequency analysis we did earler: [WardLand Spatial Frequency Analysis](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Spatial-Frequency-Analysis)
 
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/ward.png]]
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/natual-images.png]]
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/natual-images-comparisons.png]]
