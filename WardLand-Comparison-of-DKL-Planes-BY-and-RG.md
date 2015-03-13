@@ -22,14 +22,8 @@ The first four rows show our RG channels from the computed DKL images.  Again, e
 #### Summary of Spatial Frequencies
 Here is a figure that brings together all the spatial frequency distributions for visual comparison.  The line colors are the same as above.
 
-There is a lot of overlap among frequency distributions from the illumination (reddish-orange lines) and reflectance (gray lines) images.
+There is a lot of overlap among frequency distributions from the BY (reddish-orange lines) and RG (gray lines) channels.
 
-There are perhaps three outliers:
-
-The warehouse illumination curve is shifted vertically well above the others.  What does it mean for a frequency distribution to show higher amplitude at all frequencies?  Should this ever happen?  Does it indicate a bug in the code?
-
-At high frequencies, the mondrian reflectance curve is shifted below the others.  In broad terms, this seems sensible because the mondrian scene is made of flat checkers, each with constant reflectance.  So variations in reflectance should occur infrequently, about "once per checker". 
-
-At low frequencies, the mondrian illumination curve is shifted below the others.  It seems sensible that the mondrian illumination curve would be shifted downwards because the mondrian scene is totally flat.  There are no interesting objects to cause interesting spatial variations in illumination.  But why should this downward shift occur only at low frequencies?
+The mondrian scene looks like an outlier in both BY and RG channels.  At high frequencies, the mondrian curves are shifted below the others.  In broad terms, this seems sensible because the mondrian scene is made of flat checkers, each with constant reflectance.  So variations in the BY and RG "color channels" should occur infrequently, about "once per checker". 
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/dkl-summary.png]]
