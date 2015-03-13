@@ -11,7 +11,7 @@ We generated a family of recipes all based on the same Indoor Plant base scene. 
 
 For compactness, we used an obscure naming scheme for the recipes.  All the names start with the name of the base scene: "Indoor Plant".  Each recipe appends an "o" number which depends on the number of objects inserted into the scene.  Each recipe also appends an "s" number which depends on the size of the objets.  In general, higher numbers mean more objects or larger objects.
 
-Here are all the recipe names:
+Here are all nine recipe names:
 
 |  | Small Objects | Medium Objects | Big Objects |
 | ------------- | ------------- | ----- |  ----- |
@@ -24,18 +24,22 @@ We used the "ward" variant of each recipe, which uses Ward model materials and d
 #### Spatial Frequency Analysis
 Here is a figure that traces the whole analysis.
 
-The first four rows show our BY channels from the computed DKL images.  Each row includes two redundant grayscale representations of the BY channel, a spatial frequency representation of the same channel, and a distribution of amplitudes over spatial frequencies.
+Each row includes an sRGB representation of the recipe rendering, a luminance representation of the same rendering, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.
 
-The first four rows show our RG channels from the computed DKL images.  Again, each row includes two redundant grayscale representations of the RG channel, a spatial frequency representation of the same channel, and a distribution of amplitudes over spatial frequencies.
+The first three rows show renderings with 0 objects inserted.  These all look the same because object scaling has no effect on 0 objects!
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/dkl-all.png]]
+The middle three rows show renderings with 6 objects inserted.  Now the effects of object scaling are apparent.
+
+The last three rows show renderings with 12 objects inserted.  The effects of object scaling are even more apparent.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/number-and-size-all.png]]
 
 
 #### Summary of Spatial Frequencies
-Here is a figure that brings together all the spatial frequency distributions for visual comparison.  The line colors are the same as above.
+Here is a figure that brings together all the spatial frequency distributions for visual comparison.  The line colors and styles are the same as above.
 
 There is a lot of overlap among frequency distributions from the BY (reddish-orange lines) and RG (gray lines) channels.
 
 The mondrian scene looks like an outlier in both BY and RG channels.  At high frequencies, the mondrian curves are shifted below the others.  In broad terms, this seems sensible because the mondrian scene is made of flat checkers, each with constant reflectance.  So variations in the BY and RG "color channels" should occur infrequently, about "once per checker". 
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/dkl-summary.png]]
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/number-and-size-summary.png]]
