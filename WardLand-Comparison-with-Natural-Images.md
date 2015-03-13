@@ -5,7 +5,9 @@ These incorporate natural images found at the [UPenn Natural Image Database] (ht
 They extend spatial frequency analysis we did earlier: [WardLand Spatial Frequency Analysis](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Spatial-Frequency-Analysis)
 
 #### Overview of Images
-We analyzed renderings from our four WardLand reference recipes.  See [WardLandFrozen](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/WardLandFrozen).  The four recipes are called "blobbies", "plant", "warehouse" and "mondrian".  We used the "ward" variant of each recipe, which uses Ward model materials and does a full path-tracing rendering.
+We analyzed renderings from our four WardLand reference recipes.  See [WardLandFrozen](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/WardLandFrozen).  The four recipes are called "blobbies", "plant", "warehouse" and "mondrian".
+
+We used the "ward" variant of each recipe, which uses Ward model materials and does a full path-tracing rendering.
 
 We compared these with four natural images from the UPenn Natural Image Database.  These were arbitrarily chosen and named [road](http://tofu.psych.upenn.edu/~upennidb/gallery2/main.php?g2_itemId=3203), [fence](http://tofu.psych.upenn.edu/~upennidb/gallery2/main.php?g2_itemId=3210), [mound far](http://tofu.psych.upenn.edu/~upennidb/gallery2/main.php?g2_itemId=8770), and [mound near](http://tofu.psych.upenn.edu/~upennidb/gallery2/main.php?g2_itemId=8968).
 
