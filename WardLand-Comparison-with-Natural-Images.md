@@ -16,7 +16,7 @@ Here is a figure that traces the whole analysis.
 
 The first four rows show our WardLand renderings.  Each row includes an sRGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.
 
-The last four rows show the natural images.  Again, row includes an RGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.  Each natural image was arbitrarily cropped to have the same pixel dimensions as our WardLand renderings.
+The last four rows show the natural images.  Again, each row includes an RGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.  Each natural image was arbitrarily cropped to have the same pixel dimensions as our WardLand renderings.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/natural-images-all.png]]
 
