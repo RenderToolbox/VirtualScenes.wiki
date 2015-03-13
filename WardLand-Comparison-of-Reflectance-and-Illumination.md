@@ -27,8 +27,11 @@ Here is a figure that brings together all the spatial frequency distributions fo
 There is a lot of overlap among frequency distributions from the illumination (reddish-orange lines) and reflectance (gray lines) images.
 
 There are perhaps three outliers:
- * the warehouse illumination image is shifted vertically well above the others.
- * the mondrian reflectance image is shifted below the others, at high frequencies.
- * the mondrian illumination image is shifted below the others, at low frequencies.
+
+The warehouse illumination curve is shifted vertically well above the others.  What does it mean for a frequency distribution to show higher amplitude at all frequencies?  Should this ever happen?
+
+The mondrian reflectance curve is shifted below the others, at high frequencies.  This seems sensible because the mondrian scene is made of flat checkers with constant reflectance.  So variations in reflectance should occur infrequently, about "once per checker". 
+
+The mondrian illumination curve is shifted below the others, at low frequencies.  It seems sensible that the mondrian illumination curve would shifted downwards because the mondrian scene is totally flat.  There are no interesting objects to cause variations in illumination.  But why should the downward shift occur only at low frequencies?
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/illum-summary.png]]
