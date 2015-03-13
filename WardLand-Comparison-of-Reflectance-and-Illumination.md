@@ -14,9 +14,13 @@ For all images, we used a single-channel luminance representation.
 #### Spatial Frequency Analysis
 Here is a figure that traces the whole analysis.
 
-The first four rows show our illumination images.  Each row includes an sRGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.
+Each row includes an sRGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.
 
-The last four rows show our reflectance images.  Again, each row includes an sRGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.
+We had the reflectance and illumination sRGB images saved to disk already and we obtained luminance by converting the sRGB images on disk back to XYZ.  We might wish to compute luminance differently.
+
+The first four rows show our illumination images.
+
+The last four rows show our reflectance images.
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/illum-all.png]]
 
