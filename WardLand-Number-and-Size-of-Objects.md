@@ -2,12 +2,26 @@ We added some analyses to the the [WardLandFourier](https://github.com/DavidBrai
 
 They extend spatial frequency analysis we did earlier: [WardLand Spatial Frequency Analysis](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Spatial-Frequency-Analysis)
 
-These analyses look at "BY" (blue-yellow) and "RG" (red-green) planes of DKL imgaes that we calculate based on renderings.  See [WardLand-Virtual-Scenes-and-Illumination-Analysis](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Virtual-Scenes-and-Illumination-Analysis) for more about these calculated images.
+These analyses vary the number and size of objects that we insert into a base scene.  The intuition is that more, smaller objects should introduce more, closer edges into the rendered images, and increase the amplitudes of high-spatial-frequency components.
 
 #### Overview of Images
-We analyzed renderings from our four WardLand reference recipes.  See [WardLandFrozen](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/WardLandFrozen).  The four recipes are called "blobbies", "plant", "warehouse" and "mondrian".
+We analyzed variations on a WardLand recipe, based on the "Indoor Plant" base scene.  See [WardLandFrozen](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/WardLandFrozen) for some similar recipes.
 
-We used the "diffuseReflectanceInterp" variant of each DKL image plane.  The diffuseReflectanceInterp images are based on computed reflectance images, which in turn are based on renderings with all matte materials.  They have been "smoothed out" to eliminate awkward border artifacts between objects.
+We generated a family of recipes all based on the same Indoor Plant base scene.  Each recipe used a different combination of parameters: how many objects to insert into the scene, and how big to make each object.  With three values for each parameter, we obtained nine recipes in total.
+
+For compactness, we used a somewhat obscure naming scheme for the recipes.  All the names start with the name of the base scene: "Indoor Plant".  Each recipe appends an "o" number which depends on the number of objects inserted into the scene.  Each recipe also appends an "s" number which depends on the size of the objets.
+
+In general, higher numbers mean more objects or larger objects.
+
+Here are all the recipe names:
+
+|  | Small Objects | Medium Objects | Big Objects |
+| ------------- | ------------- | ----- |  ----- |
+| **0 Objects** | IndoorPlant-1o-1s | IndoorPlant-1o-2s | IndoorPlant-1o-3s |
+| **6 Objects** | IndoorPlant-2o-1s | IndoorPlant-2o-2s | IndoorPlant-2o-3s |
+| **12 Objects** | IndoorPlant-3o-1s | IndoorPlant-3o-2s | IndoorPlant-3o-3s |
+
+We used the "ward" variant of each recipe, which uses Ward model materials and does a full path-tracing rendering.
 
 #### Spatial Frequency Analysis
 Here is a figure that traces the whole analysis.
