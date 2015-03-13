@@ -24,7 +24,7 @@ The last four rows show the natural images.  Again, each row includes an RGB rep
 #### Summary of Spatial Frequencies
 Here is a figure that brings together all the spatial frequency distributions for visual comparison.  The line colors are the same as above.
 
-There is a lot of overlap among frequency distributions from the WardLand (reddish orange lines) renderings and natural images (gray lines).
+There is a lot of overlap among frequency distributions from the WardLand renderings (reddish orange lines) and natural images (gray lines).
 
 In general, the WardLand curves seem to be shifted upwards, relative to the natural image curves.  Is this surprising?  But the distinction of WardLand vs natural image doesn't really account for all of the vertical shifting.
 
