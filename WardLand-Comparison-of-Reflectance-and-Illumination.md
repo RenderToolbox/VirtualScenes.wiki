@@ -28,7 +28,7 @@ There is a lot of overlap among frequency distributions from the illumination (r
 
 There are perhaps three outliers:
 
-The warehouse illumination curve is shifted vertically well above the others.  What does it mean for a frequency distribution to show higher amplitude at all frequencies?  Should this ever happen?
+The warehouse illumination curve is shifted vertically well above the others.  What does it mean for a frequency distribution to show higher amplitude at all frequencies?  Should this ever happen?  Does it indicate a bug in the code?
 
 The mondrian reflectance curve is shifted below the others, at high frequencies.  This seems sensible because the mondrian scene is made of flat checkers with constant reflectance.  So variations in reflectance should occur infrequently, about "once per checker". 
 
