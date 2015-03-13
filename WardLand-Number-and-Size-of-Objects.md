@@ -9,9 +9,7 @@ We analyzed variations on a WardLand recipe, based on the "Indoor Plant" base sc
 
 We generated a family of recipes all based on the same Indoor Plant base scene.  Each recipe used a different combination of parameters: how many objects to insert into the scene, and how big to make each object.  With three values for each parameter, we obtained nine recipes in total.
 
-For compactness, we used a somewhat obscure naming scheme for the recipes.  All the names start with the name of the base scene: "Indoor Plant".  Each recipe appends an "o" number which depends on the number of objects inserted into the scene.  Each recipe also appends an "s" number which depends on the size of the objets.
-
-In general, higher numbers mean more objects or larger objects.
+For compactness, we used an obscure naming scheme for the recipes.  All the names start with the name of the base scene: "Indoor Plant".  Each recipe appends an "o" number which depends on the number of objects inserted into the scene.  Each recipe also appends an "s" number which depends on the size of the objets.  In general, higher numbers mean more objects or larger objects.
 
 Here are all the recipe names:
 
