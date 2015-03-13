@@ -30,8 +30,8 @@ There are perhaps three outliers:
 
 The warehouse illumination curve is shifted vertically well above the others.  What does it mean for a frequency distribution to show higher amplitude at all frequencies?  Should this ever happen?  Does it indicate a bug in the code?
 
-The mondrian reflectance curve is shifted below the others, at high frequencies.  This seems sensible because the mondrian scene is made of flat checkers with constant reflectance.  So variations in reflectance should occur infrequently, about "once per checker". 
+At high frequencies, the mondrian reflectance curve is shifted below the others.  In broad terms, this seems sensible because the mondrian scene is made of flat checkers, each with constant reflectance.  So variations in reflectance should occur infrequently, about "once per checker". 
 
-The mondrian illumination curve is shifted below the others, at low frequencies.  It seems sensible that the mondrian illumination curve would shifted downwards because the mondrian scene is totally flat.  There are no interesting objects to cause variations in illumination.  But why should the downward shift occur only at low frequencies?
+At low frequencies, the mondrian illumination curve is shifted below the others.  It seems sensible that the mondrian illumination curve would be shifted downwards because the mondrian scene is totally flat.  There are no interesting objects to cause interesting spatial variations in illumination.  But why should this downward shift occur only at low frequencies?
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/illum-summary.png]]
