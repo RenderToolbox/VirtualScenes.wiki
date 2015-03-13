@@ -1,0 +1,34 @@
+We added some analyses to the the [WardLandFourier](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/WardLandFourier) example folder.
+
+They extend spatial frequency analysis we did earlier: [WardLand Spatial Frequency Analysis](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Spatial-Frequency-Analysis)
+
+These analyses look at "reflectance" and "illumination" images that we calculate based on renderings.  See [WardLand-Virtual-Scenes-and-Illumination-Analysis](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Virtual-Scenes-and-Illumination-Analysis) for more about these calculated images.
+
+#### Overview of Images
+We analyzed renderings from our four WardLand reference recipes.  See [WardLandFrozen](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/WardLandFrozen).  The four recipes are called "blobbies", "plant", "warehouse" and "mondrian".
+
+We used the "diffuse-interp" variant of each illumination or reflectance image.  The diffuse-interp images are based on renderings with all matte materials.  They have been "smoothed out" to eliminate awkward border artifacts between objects.
+
+For all images, we used a single-channel luminance representation.
+
+#### Spatial Frequency Analysis
+Here is a figure that traces the whole analysis.
+
+The first four rows show our illumination images.  Each row includes an sRGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.
+
+The last four rows show our reflectance images.  Again, each row includes an sRGB representation, a luminance representation, a luminance spatial frequency representation, and a distribution of amplitudes over spatial frequencies.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/illum-all.png]]
+
+
+#### Summary of Spatial Frequencies
+Here is a figure that brings together all the spatial frequency distributions for visual comparison.  The line colors are the same as above.
+
+There is a lot of overlap among frequency distributions from the illumination (reddish-orange lines) and reflectance (gray lines) images.
+
+There are perhaps three outliers:
+ * the warehouse illumination image is shifted vertically well above the others.
+ * the mondrian reflectance image is shifted below the others, at high frequencies.
+ * the mondrian illumination image is shifted below the others, at low frequencies.
+
+[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/illum-summary.png]]
