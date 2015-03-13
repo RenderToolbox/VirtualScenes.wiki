@@ -38,8 +38,14 @@ The last three rows show renderings with 12 objects inserted.  The effects of ob
 #### Summary of Spatial Frequencies
 Here is a figure that brings together all the spatial frequency distributions for visual comparison.  The line colors and styles are the same as above.
 
-There is a lot of overlap among frequency distributions from the BY (reddish-orange lines) and RG (gray lines) channels.
+Overall, the curves close together.
 
-The mondrian scene looks like an outlier in both BY and RG channels.  At high frequencies, the mondrian curves are shifted below the others.  In broad terms, this seems sensible because the mondrian scene is made of flat checkers, each with constant reflectance.  So variations in the BY and RG "color channels" should occur infrequently, about "once per checker". 
+The three "1o" curves (blue) coincide.  These are from the recipes that had 0 objects inserted.  These curves should coincide because there should be no effect from changing object scale when there are not objects to be scaled!
+
+These blue curves are vertically shifted below the others.  This is somewhat encouraging because we expect inserting objects to increase the amplitudes at higher spatial frequencies.  But what about lower frequencies?  Does it make sense for these curves to be shifted at all frequencies?
+
+Next up are the "2o1s" and "2o1s" curves (red and orange thin solid lines).  These are from recipes with inserted objects of the smallest size.  From about 10 - 60 cycles, these curves are separated from the blue curves below and the dashed and dotted curves above.  Inserting small objects has increased amplitudes at medium frequencies, but not as much as inserting larger objects.
+
+The "2o3s" curve (red dotted line) is the topmost out-lier.  This is from the recipe with 6 objects, of the largest size.  Above 10 cycles, this curve generally lies above all the others.  What does it mean for a curve to have higher amplitude at almost all frequencies?  Should this ever happen, or does it indicate a bug in the code?
 
 [[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/number-and-size-summary.png]]
