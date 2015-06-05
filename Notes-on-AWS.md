@@ -6,3 +6,4 @@ http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
 We will use our own Docker image which incorporates Ubuntu, Mitsuba, and our Matlab compiled standalone RecipeExecutor:
 https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/Examples/Standalone/mitsuba-docker
 
+Work in progress...
