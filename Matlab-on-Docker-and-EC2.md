@@ -4,10 +4,10 @@ If you wish to do the same, please make your own arrangements with Mathworks and
 
 The process was not as linear as it looks here.  But I think the steps below are pretty accurate.
 
-### EC2 Dashboard
-##### Brainard lab account
+### Launch an EC2 instance.
+##### EC2 Dashboard, Brainard lab account
 
-Launch an EC2 instance.  I used
+I used:
  - ubuntu
  - t2.micro
  - 100GB storage
@@ -117,13 +117,32 @@ Upon completion:
  - Try playing Matlab.
  - 'matlab -nodesktop -nosplash -r "eye(42),quit"'
 
+### Commit a Docker image
 
-# terminal A
-# commit the docker image for reuse
+So now Matlab is installed in a Docker container.  Commit a Docker image so we can reuse this.  Also push the image to Docker Hub so we can reuse this from anywhere.  Use a private Docker Hub repo because Matlab is non-free.
+
+#### terminal A
+
+```
 sudo docker commit $CONTAINER_ID ninjaben/matlab:activated
-# push the docker image to Docker Hub for reuse
 sudo docker push ninjaben/matlab:activated
+```
 
-#EC2 dashboard
-# save an AMI of this EC2 instance for reuse
-# terminate this EC2 instance
+After several minutes, the `docker commit` worked for me.
+
+After *many* minutes, the `docker push` seemed to finish uploading.  But then it failed at the last minute with an error much like [this one](https://github.com/docker/distribution/issues/427).  Alas!
+
+The image is large, about 12GB, and most of that is in one Docker "layer".  I think this contributes to the error.
+
+### Save what worked as an Amazon Machine Image
+
+Even if the `docker push` fails, we still have a useful Docker image stored locally in our EC2 instance.  We can save this progress in an AMI.
+
+##### EC2 dashboard
+
+Save an AMI of this EC2 instance for reuse.  Then terminate this EC2 instance to avoid ongoing billing.
+
+Later, we should be able to launch a new instance based on this AMI.  Then we can ssh in and launch the Docker container with:
+```
+sudo docker run -t -i ninjaben/matlab:activated "/bin/bash"
+```
