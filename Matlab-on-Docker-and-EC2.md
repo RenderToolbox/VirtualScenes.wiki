@@ -4,7 +4,9 @@ If you wish to do the same, please make your own arrangements with Mathworks and
 
 The process was not as linear as it looks here.  But I think the steps below are pretty accurate.
 
-### EC2 Dashboard (Brainard Lab account)
+### EC2 Dashboard
+##### Brainard lab account
+
 Launch an EC2 instance.  I used
  - ubuntu
  - t2.micro
@@ -14,7 +16,8 @@ Launch an EC2 instance.  I used
 
 The instance IP happened to be 54.68.1.92, which appears below.
 
-### ssh to EC2 instance and install Docker with support for large containers (terminal A)
+### ssh to EC2 instance and install Docker with support for large containers 
+##### terminal A
 
 `ssh -i render-tooblox.pem ubuntu@54.68.1.92`
 
@@ -28,21 +31,35 @@ sudo apt-get -y install lxc-docker
 sudo docker info
 ```
 
-You should see `Storage Driver: aufs`
+You should see `Storage Driver: aufs`.
 
-# terminal A
-# docker image with ssh server 
-# from https://blog.docker.com/2013/07/docker-desktop-your-desktop-over-ssh-running-inside-of-a-docker-container/
+### Use a Docker image with handy ssh stuff set up
+##### terminal A
+
+Thanks to [Roberto Hashioka](https://blog.docker.com/2013/07/docker-desktop-your-desktop-over-ssh-running-inside-of-a-docker-container/)
+
+```
 sudo docker build -t ninjaben/docker-desktop git://github.com/rogaha/docker-desktop.git
 sudo docker images
-# should show ninjaben/docker-desktop
+```
+You should see `ninjaben/docker-desktop`
+
+```
 CONTAINER_ID=$(sudo docker run --mac-address=e4:ce:8f:60:8f:0a -d -P ninjaben/docker-desktop)
 echo $CONTAINER_ID
-# it was d38c012e46045cd3ff8b05033e2362a842c0f94b94e247e55760618a3e1989a1
+```
+It was `d38c012e46045cd3ff8b05033e2362a842c0f94b94e247e55760618a3e1989a1`.
+
+```
 echo $(sudo docker logs $CONTAINER_ID | sed -n 1p)
-# it was oeShoh2eis6j
+```
+
+It was `oeShoh2eis6j`.
+
+```
 sudo docker port $CONTAINER_ID 22
-# it was 32768
+```
+It was `32768`.
 
 # terminal B
 # push matlab installer and license file into docker container from local workstation
