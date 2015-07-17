@@ -1,4 +1,4 @@
-Here is an account of how I installed Matlab inside a Docker container running on Amazon EC2.
+Here is an account of how I installed Matlab inside a Docker container running in an Amazon EC2 instance.
 
 If you wish to do the same, please make your own arrangements with Mathworks and licensing.
 
