@@ -11,10 +11,10 @@ Launch an EC2 instance.  I used
  - ubuntu
  - t2.micro
  - 100GB storage
- - allow all TCP, only from my workstation IP
+ - allow all TCP, but only from my workstation IP
  - Brainard Lab "render-toolbox" keypair
 
-The instance IP happened to be 54.68.1.92, which appears below.
+The instance IP happened to be `54.68.1.92`, which appears below.
 
 ### ssh to EC2 instance and install Docker with support for large containers 
 ##### terminal A
@@ -34,9 +34,9 @@ sudo docker info
 You should see `Storage Driver: aufs`.
 
 ### Use a Docker image with handy ssh stuff set up
-##### terminal A
-
 Thanks to [Roberto Hashioka](https://blog.docker.com/2013/07/docker-desktop-your-desktop-over-ssh-running-inside-of-a-docker-container/)
+
+##### terminal A
 
 ```
 sudo docker build -t ninjaben/docker-desktop git://github.com/rogaha/docker-desktop.git
@@ -61,40 +61,62 @@ sudo docker port $CONTAINER_ID 22
 ```
 It was `32768`.
 
-# terminal B
-# push matlab installer and license file into docker container from local workstation
-# manually download matlab installer on local workstation from http://www.mathworks.com/downloads/select_release?mode=gwylf
-# manually download license file for e4:ce:8f:60:8f:0a Linux from email or wherever
+### Push the Matlab installer and your license file directly to the Docker container
+
+First you should download the [installer](http://www.mathworks.com/downloads/select_release?mode=gwylf) and license file to your workstation.
+
+I have a license for host id `e4:ce:8f:60:8f:0a`, which appears below.
+
+##### terminal B
+```
 scp -P 32768 ~/Downloads/matlab_R2015a_glnxa64.zip docker@54.68.1.92:/home/docker/matlab_R2015a_glnxa64.zip
 scp -P 32768 ~/Downloads/license.lic docker@54.68.1.92:/home/docker/license.lic
+```
 
-# terminal B
-# ssh to docker container from local workstation, try for a gedit window 
+### ssh directly to the docker container and verify X forwarding and free disk space
+##### terminal B
+
+```
 ssh -Y docker@54.68.1.92 -p 32768
 sudo apt-get install gedit
 gedit
-# should see a gedit window on local machine (ignore warnings, wait several seconds)
-sudo df -h
-# should show about 77GB free space on rootfs
+```
+Should get a gedit window on your workstation (ignore warnings, wait several seconds)
 
-# terminal B
-# run the matlab installer
+```
+sudo df -h
+```
+Should show about 77GB free space on `rootfs`.
+
+### Run the Matlab installer!
+
+I did the interactive install.  I think a "silent" install would also be possible but I didn't work that out.
+
+##### terminal B
+
+```
 cd /home/docker
 unzip matlab_R2015a_glnxa64.zip -d /home/docker/matlab-installer
 cd matlab-installer
 sudo ./install
-# account dhb@psych.upenn.edu
-# designated computer license
-# default install folder
-# all products
-# yes, symbolic links
-# let 'er rip!
-# don't activate yet (some options will be missing...don't know why)
-sudo matlab
-# should prompt for activation (with additional options)
-# activate manually with /home/docker/license.lic
-# should be able to play matlab!
-matlab -nodesktop -nosplash -r "eye(42),quit"
+```
+
+I used:
+ - 'dhb' account
+ - designated computer license
+ - default install folder
+ - all products
+ - yes, symbolic links
+ - let 'er rip!
+
+Upon completion:
+ - Don't activate yet (for some reason an option we need will be missing).
+ - `sudo matlab`
+ - Should prompt for activation (with additional options).
+ - Activate manually with `/home/docker/license.lic`.
+ - Try playing Matlab.
+ - 'matlab -nodesktop -nosplash -r "eye(42),quit"'
+
 
 # terminal A
 # commit the docker image for reuse
