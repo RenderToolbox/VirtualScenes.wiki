@@ -1,10 +1,24 @@
-#EC2 dashboard using Brainard / RTB account
-# Launch instance ubuntu, t2.micro, 100GB storage, all TCP from my IP, render-toolbox keypair
-# ip was 54.68.1.92
+Here is an account of how I installed Matlab inside a Docker container running on Amazon EC2.
 
-# terminal A
-# ssh to AWS instance and install Docker with support for large containers
-ssh -i render-tooblox.pem ubuntu@54.68.1.92
+If you wish to do the same, please make your own arrangements with Mathworks and licensing.
+
+The process was not as linear as it looks here.  But I think the steps below are pretty accurate.
+
+### EC2 Dashboard (Brainard Lab account)
+Launch an EC2 instance.  I used
+ - ubuntu
+ - t2.micro
+ - 100GB storage
+ - allow all TCP, only from my workstation IP
+ - Brainard Lab "render-toolbox" keypair
+
+The instance IP happened to be 54.68.1.92, which appears below.
+
+### ssh to EC2 instance and install Docker with support for large containers (terminal A)
+
+`ssh -i render-tooblox.pem ubuntu@54.68.1.92`
+
+```
 sudo apt-get update
 sudo apt-get -y install linux-image-extra-$(uname -r)
 sudo sh -c "wget -qO- https://get.docker.io/gpg | apt-key add -"
@@ -12,7 +26,9 @@ sudo sh -c "echo deb http://get.docker.io/ubuntu docker main\ > /etc/apt/sources
 sudo apt-get update
 sudo apt-get -y install lxc-docker
 sudo docker info
-# should show Storage Driver: aufs
+```
+
+You should see `Storage Driver: aufs`
 
 # terminal A
 # docker image with ssh server 
