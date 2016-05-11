@@ -14,9 +14,9 @@ Each time we generate a Virtual Scene, we do the following:
  * We choose an arbitrary illuminant spectrum to assign to each light source in the base scene. 
  * We choose an arbitrary Ward model material to assign to each object in the base scene, and to each inserted object.  We choose the diffuse and specular reflectances for the Ward material arbitrarily.
 
-We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/DavidBrainard/RenderToolbox3/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
+We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/RenderToolbox3/VirtualScenes/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
 
-See functions [MakeWardLandReferenceRecipes](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLandFrozen/MakeWardLandReferenceRecipes.m) and [BuildWardLandRecipe](https://github.com/DavidBrainard/RenderToolboxDevelop/blob/master/VirtualScenesToolbox/Examples/WardLand/BuildWardLandRecipe.m).
+See functions [MakeWardLandReferenceRecipes](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLandFrozen/MakeWardLandReferenceRecipes.m) and [BuildWardLandRecipe](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/BuildWardLandRecipe.m).
 
 ### Rendering
 Once we have the Virtual Scene recipe, we can render the scene.  We actually make several rendering passes for each recipe, in order to enable certain analyses.
@@ -24,7 +24,7 @@ Once we have the Virtual Scene recipe, we can render the scene.  We actually mak
 #### Main Rendering
 The "main" scene rendering is the rendering you might expect in the first place.  It uses all of the objects, lights, and colors chosen above.  For example, here is a main rendering for out Indoor Plant base scene, with four inserted objects (3 barrels and a children's ring toy):
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/radiance/main.png]]
+[[http://rendertoolbox3.github.com/VirtualScenes/images/Mitsuba/radiance/main.png]]
 
 The main rendering uses path tracing light integration, 31 spectral planes, and enough lighting samples to "look good".  This image was rendered by the Mitsuba renderer and converted to sRGB for visualization.  The same is true of other renderings below.
 
