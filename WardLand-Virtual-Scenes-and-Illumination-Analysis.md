@@ -100,7 +100,7 @@ For visualization, we divide the computed LMS image by its max value.  This allo
 
 For example, here is the "L" component of the illumination image:
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-l.png]]
+[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-l.png]]
 
 Here is the "M" component:
 
