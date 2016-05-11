@@ -24,6 +24,7 @@ Once we have the Virtual Scene recipe, we can render the scene.  We actually mak
 #### Main Rendering
 The "main" scene rendering is the rendering you might expect in the first place.  It uses all of the objects, lights, and colors chosen above.  For example, here is a main rendering for out Indoor Plant base scene, with four inserted objects (3 barrels and a children's ring toy):
 
+[[http(s)://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/radiance/main.png]]
 [[http://rendertoolbox3.github.com/VirtualScenes/images/Mitsuba/radiance/main.png]]
 
 The main rendering uses path tracing light integration, 31 spectral planes, and enough lighting samples to "look good".  This image was rendered by the Mitsuba renderer and converted to sRGB for visualization.  The same is true of other renderings below.
