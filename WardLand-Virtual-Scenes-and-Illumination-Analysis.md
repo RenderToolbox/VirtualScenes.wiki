@@ -14,9 +14,9 @@ Each time we generate a Virtual Scene, we do the following:
  * We choose an arbitrary illuminant spectrum to assign to each light source in the base scene. 
  * We choose an arbitrary Ward model material to assign to each object in the base scene, and to each inserted object.  We choose the diffuse and specular reflectances for the Ward material arbitrarily.
 
-We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/RenderToolbox3/VirtualScenes/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
+We "pack up" all of the choices above into a RenderToolbox3 [Recipe](https://github.com/RenderToolbox3/RenderToolbox3/wiki/Recipe-API).  This allows us to remember our choices later, during analysis.  It also allows us to reconstruct and re-render the same Virtual Scene later if we want.
 
-See functions [MakeWardLandReferenceRecipes](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLandFrozen/MakeWardLandReferenceRecipes.m) and [BuildWardLandRecipe](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/BuildWardLandRecipe.m).
+See functions [MakeWardLandReferenceRecipes](http://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLandFrozen/MakeWardLandReferenceRecipes.m) and [BuildWardLandRecipe](http://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/BuildWardLandRecipe.m).
 
 ### Rendering
 Once we have the Virtual Scene recipe, we can render the scene.  We actually make several rendering passes for each recipe, in order to enable certain analyses.
