@@ -1,6 +1,6 @@
 We randomly generate 3D Virtual Scenes, render them, and analyze the illumination in the renderings.  Here is an overview of our process with images, pointers to code, and a description of each step.
 
-Our Virtual Scene generation and analysis code is [here at RenderToolboxDevelop](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox).  This relies on [RenderToolbox3](https://github.com/DavidBrainard/RenderToolbox3) and [Psychtoolbox](http://psychtoolbox.org/).
+Our Virtual Scene generation and analysis code is [here at VirtualScenes](https://github.com/RenderToolbox3/VirtualScenes).  This relies on [RenderToolbox3](https://github.com/RenderToolbox3/RenderToolbox3) and [Psychtoolbox](http://psychtoolbox.org/).
 
 ### What is a Virtual Scene?
 What we mean by "Virtual Scene" is a 3D-modeled base scene (like a room) that has 3D-modeled objects inserted into it (like a xylophone and a plant).  We get our base scenes and objects from a [repository](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/VirtualScenesToolbox/ModelRepository) that we created of base scenes and objects.  These repositories contain free 3D models that we downloaded and then cleaned up or "tamed" to make them easier for our code to work with.
