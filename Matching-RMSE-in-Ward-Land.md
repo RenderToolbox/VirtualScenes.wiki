@@ -16,18 +16,18 @@ Each column shows one rendering sweep.  From left to right, its reflectance, ill
 
 Each row has a fixed "lambda" value.  The top row has lambda = 0, which is always the reference condition.  Lambda always increases downwards.  The bottom row has lambda = 1, which is always the most extreme condition for each sweep.
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/MatchedRMSEs.png]]
+[[https://rendertoolbox.github.io/VirtualScenes/images/MatchRMSE/MatchedRMSEs.png]]
 
 ### RMSE vs Lambda
 For each sweep, we looked at the effect of lambda value on RMSE.  We did this for both flavors of RMSE.
 
 Here is "global" RMSE against lambda, for all four sweeps:
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-global-vs-lambda.png]]
+[[https://rendertoolbox.github.io/VirtualScenes/images/MatchRMSE/rmse-global-vs-lambda.png]]
 
 And here is "local" RMSE against lambda, for all four sweeps:
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-local-vs-lambda.png]]
+[[https://rendertoolbox.github.io/VirtualScenes/images/MatchRMSE/rmse-local-vs-lambda.png]]
 
 As we expected, global and local RMSE look different.  Some informal observations:
 
@@ -46,11 +46,11 @@ We chose an arbitrary target RMSE and looked up renderings with RMSE closest to 
 
 Here are four target images that all have approximately the same global RMSE.
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-global-images.png]]
+[[https://rendertoolbox.github.io/VirtualScenes/images/MatchRMSE/rmse-global-images.png]]
 
 And here are four target images that all have approximately the same local RMSE.
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/MatchRMSE/rmse-local-images.png]]
+[https://rendertoolbox.github.io/VirtualScenes/images/MatchRMSE/rmse-local-images.png]]
 
 In these figures, the top row always has the reference image.  The bottom row has the target image.
 
