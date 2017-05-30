@@ -1,4 +1,4 @@
-We took a [Ward Land](https://github.com/DavidBrainard/RenderToolboxDevelop/wiki/WardLand-Virtual-Scenes-and-Illumination-Analysis) scene and did a few rendering sweeps that each varied one 3D scene parameter.  We looked at the effect of each sweep on the multi-spectral image RMSE relative to a reference.  Then we chose a target RMSE and visually compared the renderings with RMSE closest to the target.
+We took a [Ward Land](https://github.com/RenderToolbox/VirtualScenes/wiki/WardLand-Virtual-Scenes-and-Illumination-Analysis) scene and did a few rendering sweeps that each varied one 3D scene parameter.  We looked at the effect of each sweep on the multi-spectral image RMSE relative to a reference.  Then we chose a target RMSE and visually compared the renderings with RMSE closest to the target.
 
 We did four independent rendering sweeps.  Each began with the reference condition, then varied one 3D scene parameter in regular steps.  The sweeps were:
  * **reflectance** - Vary the diffuse surface reflectance spectrum of a [Blobbie](https://github.com/DavidBrainard/RenderToolboxDevelop/tree/master/Blobbies) of interest from purplish to pinkish.
