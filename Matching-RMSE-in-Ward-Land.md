@@ -50,7 +50,7 @@ Here are four target images that all have approximately the same global RMSE.
 
 And here are four target images that all have approximately the same local RMSE.
 
-[https://rendertoolbox.github.io/VirtualScenes/images/MatchRMSE/rmse-local-images.png]]
+[[https://rendertoolbox.github.io/VirtualScenes/images/MatchRMSE/rmse-local-images.png]]
 
 In these figures, the top row always has the reference image.  The bottom row has the target image.
 
