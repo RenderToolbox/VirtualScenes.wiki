@@ -22,7 +22,7 @@ The first four rows show our illumination images.
 
 The last four rows show our reflectance images.
 
-[[http://rendertoolbox.github.com/VirtualScenes/images/WardLandFourier/illum-all.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/WardLandFourier/illum-all.png]]
 
 
 #### Summary of Spatial Frequencies
