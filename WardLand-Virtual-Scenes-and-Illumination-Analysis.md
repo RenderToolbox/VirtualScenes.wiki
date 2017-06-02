@@ -33,17 +33,17 @@ This image illustrates a 'feature' of our object placement process, namely that 
 #### Matte Rendering
 We repeat the "main" rendering for each scene, but this time we use only the diffuse reflectance component of each Ward material.  Ignoring the randomness of the rendering process, this "matte" rendering should be equal to the main rendering minus the image component due to specular reflectances.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/radiance/diffuse.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/radiance/diffuse.png]]
 
 #### Boring Rendering
 As a check on our intuition, we also render a "boring" variation on the main rendering.  For this rendering we clobber all of the materials in the scene and assign a boring matte material with 50% reflectance at all wavelengths.  This rendering should resemble the matte rendering in terms of lighting and geometry, but not in terms of interesting object reflectances.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/radiance/boring.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/radiance/boring.png]]
 
 #### Mask Rendering
 For later analyses, we want to know which 3D-modeled object is located behind each pixel in the output image.  We can determine this if we assign a unique, easy-to-identify reflectance to each object.  So for the "mask" rendering we clobber all of the materials in the scene and assign a unique single-band reflectance to each object.  We also clobber all of the lighting spectra and assign unit intensity at all wavelengths.  This enables us to produce an object pixel mask, below.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/mask/mask-1-srgb.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/mask/mask-1-srgb.png]]
 
 In this example, we have fewer than 31 objects in the scene.  Since we're rendering with 31 spectral planes, we have enough single-band reflectances to go around.  When we have more than 31 objects, we perform multiple mask renderings and stack them up during analysis.
 
@@ -55,7 +55,7 @@ We examine each pixel in the mask rendering to determine which object is behind 
 
 We compute an object pixel mask that has at each pixel an id for the identified object, or else zero if we could not conclusively identify an object.  We summarize the pixel mask with a "coverage" image.  The coverage image is white where we managed to identify an object, and black where we could not. 
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/mask/mask-coverage.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/mask/mask-coverage.png]]
 
 See function [MakeRecipeObjectMasks](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/MakeRecipeObjectMasks.m).
 
@@ -64,11 +64,11 @@ Once we have the object pixel mask, we can form a "reflectance" image.  This is 
 
 The reflectance image contains a unit-less reflectance spectrum for each pixel.  We imagine this as a flat "poster" model of the matte scene.  For visualization, we can imagine rendering the poster model under spatially and spectrally uniform illumination.  That is, we ignore the units and convert the reflectance image to sRGB as though it were a radiance image.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/reflectance/diffuse-raw.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/reflectance/diffuse-raw.png]]
 
 The reflectance image contains gaps everywhere the object pixel mask contains gaps.  We fill in each gap pixel as the median of nearby non-gap pixels.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/reflectance/diffuse-interp.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/reflectance/diffuse-interp.png]]
 
 See function [MakeRecipeIlluminationImage](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/MakeRecipeIlluminationImage.m).
 
@@ -77,17 +77,17 @@ Once we have rendered radiance images and computed reflectance images, we can co
 
 The basic illumination image is simply the rendered matte radiance image with the reflectance image "divided out".  This uses the principle that the spectrum of radiance reflected from each object should be equal to the element-wise product of the object's reflectance spectrum and the spectrum of illumination arriving at the object, if we are thinking in the 2D image plane.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/illumination/diffuse-raw.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/illumination/diffuse-raw.png]]
 
 As with the reflectance image, we have to deal with the ambiguous pixels at the edges between objects.  We use the same technique we used for reflectances, interpolation from nearby non-gap pixels, based on the object mask we generated above.  
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/illumination/diffuse-interp.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/illumination/diffuse-interp.png]]
 
 The image scaling of the two versions of the illumination image shown here differs because in each we normalize by the maximum value, and before the interpolation there are some extreme pixel values.
 
 The illumination images reveal geometric variations across the surface of each object.  We can ignore the geometric variations by computing the mean illumination across each object.  We use the object pixel mask to identify which image regions to average across.  Again, we interpolate the gap pixels.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/illumination/diffuse-mean-interp.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/illumination/diffuse-mean-interp.png]]
 
 See function [MakeRecipeIlluminationImage](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/MakeRecipeIlluminationImage.m).
 
@@ -100,15 +100,15 @@ For visualization, we divide the computed LMS image by its max value.  This allo
 
 For example, here is the "L" component of the illumination image:
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-l.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-l.png]]
 
 Here is the "M" component:
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-m.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-m.png]]
 
 And here is the "S" component:
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-s.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/lms/diffuseIlluminationInterp-s.png]]
 
 See function [MakeRecipeLMSImages](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/MakeRecipeLMSImages.m).
 
@@ -123,15 +123,15 @@ For visualization we shift and scale each image separately to occupy most of the
 
 For example, here is the "l" component of the illumination image:
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-l.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-l.png]]
 
 Here is the "rg" component:
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-rg.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-rg.png]]
 
 And here is the "by" component:
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-by.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/dkl/diffuseIlluminationInterp-by.png]]
 
 See functions [MakeRecipeDKLImages](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/WardLand/MakeRecipeDKLImages.m) and [rtbDKLTutorial](https://github.com/RenderToolbox3/VirtualScenes/blob/master/Examples/DKLTutorial/rtbDKLTutorial.m).
 
@@ -157,4 +157,4 @@ We record all of the factoids that Mitsuba makes available.  They are:
 
 Here is a montage with a false color image for each factoid (except albedo, which has some "true" color meaning).  It's a large image, so you may wish to right-click and open it in a new window or tab.
 
-[[http://rendertoolbox3.github.io/VirtualScenes/images/Mitsuba/factoids.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/Mitsuba/factoids.png]]
