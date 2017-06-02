@@ -38,4 +38,4 @@ At high frequencies, the mondrian reflectance curve is shifted below the others.
 
 At low frequencies, the mondrian illumination curve is shifted below the others.  It seems sensible that the mondrian illumination curve would be shifted downwards because the mondrian scene is totally flat.  There are no interesting objects to cause interesting spatial variations in illumination.  But why should this downward shift occur only at low frequencies?
 
-[[http://davidbrainard.github.com/RenderToolboxDevelop/VirtualScenes/images/WardLandFourier/illum-summary.png]]
+[[http://rendertoolbox.github.io/VirtualScenes/images/WardLandFourier/illum-summary.png]]
